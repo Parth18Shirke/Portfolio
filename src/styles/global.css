@@ -527,3 +527,77 @@ h2 {
   .titleblock > div { padding: .55rem .65rem; }
   .btn-quiet { padding-inline: 0; }
 }
+
+/* ───────────── Motion (only when html.motion: JS on, motion allowed) ───────────── */
+.display .ln { display: block; overflow: hidden; padding-bottom: .04em; margin-bottom: -.04em; }
+.display .ln > span { display: block; }
+
+/* Hero entrance: the sheet is drawn, then the lettering, then the notes */
+.motion .hero .frame { clip-path: inset(0 100% 100% 0); transition: clip-path 1.1s cubic-bezier(.65, 0, .35, 1); }
+.motion .hero .zone { opacity: 0; transition: opacity .5s var(--ease-out) .8s; }
+.motion .display .ln > span { transform: translateY(105%); transition: transform .9s var(--ease-out); }
+.motion .display .ln:nth-child(1) > span { transition-delay: .2s; }
+.motion .display .ln:nth-child(2) > span { transition-delay: .3s; }
+.motion .hero .role, .motion .hero .lede, .motion .hero .actions, .motion .titleblock {
+  opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease-out), transform .8s var(--ease-out);
+}
+.motion .hero .role { transition-delay: .45s; }
+.motion .hero .lede { transition-delay: .55s; }
+.motion .hero .actions { transition-delay: .65s; }
+.motion .titleblock { transition-delay: .85s; }
+.motion .detail { opacity: 0; transform: scale(.94); transition: opacity .8s var(--ease-out) .35s, transform 1s var(--ease-out) .35s; }
+.motion .detail-tag { opacity: 0; transition: opacity .5s var(--ease-out) 1.3s; }
+
+.motion.ready .hero .frame { clip-path: inset(0 0 0 0); }
+.motion.ready .hero .zone, .motion.ready .detail-tag { opacity: 1; }
+.motion.ready .display .ln > span { transform: none; }
+.motion.ready .hero .role, .motion.ready .hero .lede, .motion.ready .hero .actions,
+.motion.ready .titleblock, .motion.ready .detail { opacity: 1; transform: none; }
+
+/* Scroll reveals */
+.motion [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease-out) var(--d, 0ms), transform .9s var(--ease-out) var(--d, 0ms); }
+.motion [data-reveal].in { opacity: 1; transform: none; }
+.motion [data-stagger] > * { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease-out) var(--d, 0ms), transform .7s var(--ease-out) var(--d, 0ms); }
+.motion [data-stagger].in > * { opacity: 1; transform: none; }
+.motion .sheet-head .det { transform: rotate(-120deg) scale(.6); transition: transform .9s var(--ease-out) .1s; }
+.motion .sheet-head.in .det { transform: none; }
+
+/* Drafting crosshair that follows the pointer across the hero sheet */
+.xh { position: absolute; inset: var(--m); pointer-events: none; overflow: hidden; opacity: 0; transition: opacity .3s var(--ease-out); z-index: 0; }
+.hero-grid, .tb-wrap { position: relative; z-index: 1; }
+.xh-v, .xh-h { position: absolute; left: 0; top: 0; background: rgba(56, 112, 166, .45); will-change: transform; }
+.xh-v { width: 1px; height: 100%; }
+.xh-h { height: 1px; width: 100%; }
+.xh-tag {
+  position: absolute; left: 0; top: 0; font-size: .6rem; color: #2f6496; background: color-mix(in srgb, var(--vellum) 85%, transparent);
+  padding: .1rem .35rem; white-space: nowrap; will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) { .motion .hero.is-tracking .xh { opacity: 1; } }
+
+/* Livelier hover feedback */
+@media (hover: hover) and (pointer: fine) {
+  .btn { position: relative; overflow: hidden; isolation: isolate; }
+  .btn:not(.btn-ink):not(.btn-quiet)::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink);
+    transform: scaleY(0); transform-origin: bottom; transition: transform .35s var(--ease-out);
+  }
+  .btn:not(.btn-ink):not(.btn-quiet):hover { background: transparent; }
+  .btn:not(.btn-ink):not(.btn-quiet):hover::before { transform: scaleY(1); }
+  .btn-ink svg { transition: transform .3s var(--ease-out); }
+  .btn-ink:hover svg { transform: translateY(-2px) rotate(-8deg); }
+  .parts-row:not(.parts-headrow) { position: relative; }
+  .parts-row:not(.parts-headrow)::after {
+    content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--ink);
+    transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease-out);
+  }
+  .parts-row:not(.parts-headrow):hover::after { transform: scaleX(1); }
+  .p-main strong { transition: transform .35s var(--ease-out); display: inline-block; }
+  .parts-row:hover .p-main strong { transform: translateX(4px); }
+  .node { transition: background-color .25s var(--ease-out), color .25s var(--ease-out); }
+  .node:not(.node-key):hover { background: var(--paper); }
+  .photo img { transition: transform .8s var(--ease-out), filter .6s var(--ease-out); }
+  .photo { overflow: hidden; }
+  .photo:hover img { transform: scale(1.03); }
+  .bubble:not(.is-dragging):hover { cursor: grab; }
+}
+@media (prefers-reduced-motion: reduce) { .xh { display: none; } }

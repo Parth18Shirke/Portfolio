@@ -28,6 +28,9 @@ const arrow = { right: "M3 10h13M11 5l5 5-5 5", out: "M6 14L14 6M7 6h7v7", down:
   <meta name="author" content="Parth Shirke" />
   <link rel="canonical" href="https://parthshirke.com/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script is:inline>
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.webdriver) document.documentElement.classList.add("motion");
+  </script>
   <meta name="theme-color" content="#EDEFEA" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://parthshirke.com/" />
@@ -79,9 +82,10 @@ const arrow = { right: "M3 10h13M11 5l5 5-5 5", out: "M6 14L14 6M7 6h7v7", down:
         {["A","B","C"].map((n,i) => <span class="zone zn-r" style={`--i:${i}`}>{n}</span>)}
       </div>
 
+      <div class="xh" aria-hidden="true"><span class="xh-v"></span><span class="xh-h"></span><span class="xh-tag mono"></span></div>
       <div class="hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-title" class="display">Parth<br />Shirke</h1>
+          <h1 id="hero-title" class="display"><span class="ln"><span>Parth</span></span><span class="ln"><span>Shirke</span></span></h1>
           <p class="role"><span class="nw">Machine Learning &amp; AI Engineer</span> · <span class="nw">Full-Stack Developer</span></p>
           <p class="lede">{intro}</p>
           <div class="actions">
@@ -124,13 +128,13 @@ const arrow = { right: "M3 10h13M11 5l5 5-5 5", out: "M6 14L14 6M7 6h7v7", down:
 
     <!-- SHEET 02 · featured detail -->
     <section class="sheet" id="work" aria-labelledby="work-title">
-      <div class="sheet-head">
+      <div class="sheet-head" data-reveal>
         <h2 id="work-title"><span class="det" aria-hidden="true">1</span>{featured.name}</h2>
         <p class="sheet-sub">{featured.subtitle}</p>
       </div>
 
       <div class="feature">
-        <div class="feature-copy">
+        <div class="feature-copy" data-reveal>
           <p class="body-lg">{featured.summary}</p>
           <ul class="ticks">
             {featured.points.map((p) => <li>{p}</li>)}
@@ -172,7 +176,7 @@ const arrow = { right: "M3 10h13M11 5l5 5-5 5", out: "M6 14L14 6M7 6h7v7", down:
         <figcaption class="mono">Detail 1.1 · Decision pipeline. Every score is returned with the features that moved it and a plain-language reason.</figcaption>
       </figure>
 
-      <div class="pillars">
+      <div class="pillars" data-reveal>
         <p class="pillars-title">The ELRS risk score adds up five pillars into one number from 0 to 100</p>
         <ol class="pillar-list">
           {featured.pillars.map((p, i) => <li><span class="mono">{i + 1}</span>{p}</li>)}
@@ -182,12 +186,12 @@ const arrow = { right: "M3 10h13M11 5l5 5-5 5", out: "M6 14L14 6M7 6h7v7", down:
 
     <!-- SHEET 03 · parts list -->
     <section class="sheet" id="projects" aria-labelledby="projects-title">
-      <div class="sheet-head">
+      <div class="sheet-head" data-reveal>
         <h2 id="projects-title"><span class="det" aria-hidden="true">2</span>Key projects</h2>
         <p class="sheet-sub">From research prototypes to shipped web apps. Code is on <a href={person.github} target="_blank" rel="noopener">GitHub</a>.</p>
       </div>
 
-      <div class="parts" role="table" aria-label="Projects">
+      <div class="parts" role="table" aria-label="Projects" data-stagger>
         <div class="parts-row parts-headrow mono" role="row">
           <span role="columnheader">Item</span>
           <span role="columnheader">Project</span>
@@ -213,7 +217,7 @@ const arrow = { right: "M3 10h13M11 5l5 5-5 5", out: "M6 14L14 6M7 6h7v7", down:
 
       <div class="others">
         <h3>Other projects</h3>
-        <ul class="other-list">
+        <ul class="other-list" data-stagger>
           {otherProjects.map((o) => (
             <li>
               <strong>{o.name}</strong>
@@ -227,11 +231,11 @@ const arrow = { right: "M3 10h13M11 5l5 5-5 5", out: "M6 14L14 6M7 6h7v7", down:
 
     <!-- SHEET 04 · revision history -->
     <section class="sheet" id="experience" aria-labelledby="exp-title">
-      <div class="sheet-head">
+      <div class="sheet-head" data-reveal>
         <h2 id="exp-title"><span class="det" aria-hidden="true">3</span>Experience</h2>
         <p class="sheet-sub">Two industry internships, plus leadership on campus.</p>
       </div>
-      <ol class="revs">
+      <ol class="revs" data-stagger>
         {experience.map((e) => (
           <li class="rev">
             <p class="rev-when mono">{e.when}</p>
@@ -243,8 +247,8 @@ const arrow = { right: "M3 10h13M11 5l5 5-5 5", out: "M6 14L14 6M7 6h7v7", down:
           </li>
         ))}
       </ol>
-      <h3 class="lead-h">Leadership &amp; activities</h3>
-      <ol class="revs">
+      <h3 class="lead-h" data-reveal>Leadership &amp; activities</h3>
+      <ol class="revs" data-stagger>
         {leadership.map((e) => (
           <li class="rev">
             <p class="rev-when mono">{e.when}</p>
@@ -260,16 +264,16 @@ const arrow = { right: "M3 10h13M11 5l5 5-5 5", out: "M6 14L14 6M7 6h7v7", down:
 
     <!-- SHEET 05 · about, notes -->
     <section class="sheet" id="about" aria-labelledby="about-title">
-      <div class="sheet-head">
+      <div class="sheet-head" data-reveal>
         <h2 id="about-title"><span class="det" aria-hidden="true">4</span>About</h2>
       </div>
 
       <div class="about">
-        <figure class="photo">
+        <figure class="photo" data-reveal>
           <img src="/img/parth-fort.jpg" width="1400" height="935" alt="Parth standing beside an old stone fort wall" loading="lazy" decoding="async" />
           <figcaption class="mono">View B · Away from the keyboard</figcaption>
         </figure>
-        <div class="about-copy">
+        <div class="about-copy" data-reveal>
           <p class="body-lg">I'm from Kolhapur, Maharashtra, in my final year of Computer Science Engineering at Government College of Engineering, Kolhapur.</p>
           <p>What draws me to machine learning is the moment a model has to justify itself. A prediction nobody can question is hard to trust, so I build systems that show their reasoning: attribution for the analyst, plain language for everyone else.</p>
           <p>Outside coursework I served as secretary of the AlgoBot Club until August 2026, was a technical member of CSESA, and co-led a hands-on machine learning workshop for juniors with a classmate, because explaining an idea is the surest test of understanding it. I'm looking for ML / AI, software and data roles where I can keep building that way.</p>
@@ -277,13 +281,13 @@ const arrow = { right: "M3 10h13M11 5l5 5-5 5", out: "M6 14L14 6M7 6h7v7", down:
       </div>
 
       <div class="notes">
-        <div class="note-block">
+        <div class="note-block" data-reveal>
           <h3>Skills</h3>
           <dl class="skill-list">
             {skills.map((s) => (<div><dt>{s.group}</dt><dd>{s.items}</dd></div>))}
           </dl>
         </div>
-        <div class="note-block">
+        <div class="note-block" data-reveal>
           <h3>Education</h3>
           <ul class="edu">
             {education.map((e) => (
@@ -304,9 +308,9 @@ const arrow = { right: "M3 10h13M11 5l5 5-5 5", out: "M6 14L14 6M7 6h7v7", down:
 
     <!-- SHEET 06 · contact -->
     <section class="sheet contact" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title" class="display contact-title">Let's build something that can explain itself.</h2>
-      <a class="contact-mail" href={mail}>{person.email}</a>
-      <ul class="contact-links">
+      <h2 id="contact-title" class="display contact-title" data-reveal>Let's build something that can explain itself.</h2>
+      <a class="contact-mail" href={mail} data-reveal style="--d:120ms">{person.email}</a>
+      <ul class="contact-links" data-reveal style="--d:220ms">
         <li><a href={person.linkedin} target="_blank" rel="noopener">LinkedIn <svg class="ico" aria-hidden="true" viewBox="0 0 20 20"><path d={arrow.out} /></svg></a></li>
         <li><a href={person.github} target="_blank" rel="noopener">GitHub <svg class="ico" aria-hidden="true" viewBox="0 0 20 20"><path d={arrow.out} /></svg></a></li>
         <li><a href={person.resume} download>Résumé (PDF) <svg class="ico" aria-hidden="true" viewBox="0 0 20 20"><path d={arrow.down} /></svg></a></li>

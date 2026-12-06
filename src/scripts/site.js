@@ -191,3 +191,48 @@ if (!reduceMotion && !navigator.webdriver && "IntersectionObserver" in window) {
     io2.observe(el);
   });
 }
+
+/* 5 · Entrance + scroll reveals (CSS does the work; JS only flips classes) */
+const root = document.documentElement;
+if (root.classList.contains("motion")) {
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("ready")));
+
+  document.querySelectorAll("[data-stagger]").forEach((list) => {
+    [...list.children].forEach((c, i) => c.style.setProperty("--d", `${Math.min(i, 8) * 70}ms`));
+  });
+  const revealIO = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add("in");
+      revealIO.unobserve(e.target);
+    }
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll("[data-reveal], [data-stagger]").forEach((el) => revealIO.observe(el));
+
+  /* Drafting crosshair with live coordinates (fine pointers only) */
+  const hero = document.querySelector(".hero");
+  const xh = hero?.querySelector(".xh");
+  if (hero && xh && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const v = xh.querySelector(".xh-v"), h = xh.querySelector(".xh-h"), tag = xh.querySelector(".xh-tag");
+    let px = 0, py = 0, queued = false;
+    const draw = () => {
+      queued = false;
+      const r = xh.getBoundingClientRect();
+      const x = Math.max(0, Math.min(r.width, px - r.left));
+      const y = Math.max(0, Math.min(r.height, py - r.top));
+      v.style.transform = `translate3d(${x}px,0,0)`;
+      h.style.transform = `translate3d(0,${y}px,0)`;
+      tag.style.transform = `translate3d(${x + 8}px,${y + 8}px,0)`;
+      tag.textContent = `X ${(x * 0.2646).toFixed(1)}  Y ${(y * 0.2646).toFixed(1)} mm`;
+    };
+    hero.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      px = e.clientX; py = e.clientY;
+      hero.classList.add("is-tracking");
+      if (!queued) { queued = true; requestAnimationFrame(draw); }
+    });
+    hero.addEventListener("pointerleave", () => hero.classList.remove("is-tracking"));
+  }
+} else {
+  document.querySelectorAll("[data-reveal], [data-stagger]").forEach((el) => el.classList.add("in"));
+}
