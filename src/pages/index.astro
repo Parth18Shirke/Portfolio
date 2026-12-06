@@ -1,0 +1,324 @@
+---
+import "../styles/global.css";
+import {
+  person, intro, featured, projects, otherProjects, experience,
+  leadership, education, skills, certifications,
+} from "../data/content.js";
+
+const title = "Parth Shirke · Machine Learning & AI Engineer";
+const description =
+  "Parth Shirke builds explainable, LLM-powered machine learning systems end to end. Final-year B.Tech CSE at GCOE Kolhapur. Projects, experience and contact.";
+const sheets = [
+  { id: "work", label: "Work" },
+  { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "about", label: "About" },
+  { id: "contact", label: "Contact" },
+];
+const mail = `mailto:${person.email}`;
+const arrow = { right: "M3 10h13M11 5l5 5-5 5", out: "M6 14L14 6M7 6h7v7", down: "M10 3v13M5 11l5 5 5-5" };
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="author" content="Parth Shirke" />
+  <link rel="canonical" href="https://parthshirke.com/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#EDEFEA" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://parthshirke.com/" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content="https://parthshirke.com/img/parth-headshot.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/martian-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: person.name,
+    jobTitle: "Machine Learning & AI Engineer",
+    url: "https://parthshirke.com/",
+    email: person.email,
+    sameAs: [person.linkedin, person.github],
+    alumniOf: "Government College of Engineering, Kolhapur",
+  })} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="mark" href="#top" aria-label="Parth Shirke, back to top">
+        <span class="mark-bubble" aria-hidden="true"><span>P</span><span>S</span></span>
+        <span class="mark-name">Parth Shirke</span>
+      </a>
+      <nav aria-label="Sections">
+        <ul class="nav">
+          {sheets.map((s) => <li><a href={`#${s.id}`} data-nav={s.id}>{s.label}</a></li>)}
+        </ul>
+      </nav>
+      <a class="bar-cta" href={person.resume} download>Résumé <span class="mono">PDF</span></a>
+    </div>
+    <nav class="nav-m" aria-label="Sections (mobile)">
+      {sheets.map((s) => <a href={`#${s.id}`} data-nav={s.id}>{s.label}</a>)}
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- SHEET 01 · general arrangement -->
+    <section class="sheet hero" id="top" aria-labelledby="hero-title">
+      <div class="frame" aria-hidden="true">
+        {["1","2","3","4"].map((n,i) => <span class="zone zn-t" style={`--i:${i}`}>{n}</span>)}
+        {["1","2","3","4"].map((n,i) => <span class="zone zn-b" style={`--i:${i}`}>{n}</span>)}
+        {["A","B","C"].map((n,i) => <span class="zone zn-l" style={`--i:${i}`}>{n}</span>)}
+        {["A","B","C"].map((n,i) => <span class="zone zn-r" style={`--i:${i}`}>{n}</span>)}
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title" class="display">Parth<br />Shirke</h1>
+          <p class="role"><span class="nw">Machine Learning &amp; AI Engineer</span> · <span class="nw">Full-Stack Developer</span></p>
+          <p class="lede">{intro}</p>
+          <div class="actions">
+            <a class="btn btn-ink" href={mail}>
+              <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2.5 5.5h15v9h-15z M2.5 5.5l7.5 5.5 7.5-5.5" /></svg>
+              Email me
+            </a>
+            <a class="btn" href={person.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href={person.github} target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-quiet" href={person.resume} download>Download résumé</a>
+          </div>
+        </div>
+
+        <figure class="detail" aria-label="Photo of Parth Shirke">
+          <svg class="leader" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path class="draw" pathLength="1" d="M1 0 L1 100" vector-effect="non-scaling-stroke" />
+          </svg>
+          <span class="leader-dot" aria-hidden="true"></span>
+          <div class="bubble" data-drag title="Drag me">
+            <img src="/img/parth-headshot.jpg" width="480" height="480" alt="Parth Shirke, headshot" decoding="async" fetchpriority="high" />
+          </div>
+          <figcaption class="detail-tag mono">
+            <span class="tag-bubble">A</span>
+            Final-year B.Tech CSE<br />GCOE Kolhapur · 2027
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="tb-wrap">
+        <dl class="titleblock mono" aria-label="Sheet details">
+          <div><dt>Drawn by</dt><dd>P. Shirke</dd></div>
+          <div><dt>Sheet</dt><dd>01 of 06</dd></div>
+          <div><dt>Rev</dt><dd>2026-12</dd></div>
+          <div><dt>Location</dt><dd>{person.location}</dd></div>
+          <div class="tb-status"><dt>Status</dt><dd><span class="pulse" aria-hidden="true"></span>Open to internships &amp; roles</dd></div>
+          <div class="tb-mail"><dt>Contact</dt><dd><a href={mail}>{person.email}</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- SHEET 02 · featured detail -->
+    <section class="sheet" id="work" aria-labelledby="work-title">
+      <div class="sheet-head">
+        <h2 id="work-title"><span class="det" aria-hidden="true">1</span>{featured.name}</h2>
+        <p class="sheet-sub">{featured.subtitle}</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-copy">
+          <p class="body-lg">{featured.summary}</p>
+          <ul class="ticks">
+            {featured.points.map((p) => <li>{p}</li>)}
+          </ul>
+          <p class="stack mono">{featured.stack.join(" · ")}</p>
+        </div>
+
+        <div class="measures" role="list" aria-label="Measured results">
+          <div class="measure" role="listitem">
+            <p class="m-val"><span class="dimmed"><span data-count="98.15" data-dec="2">98.15</span><span class="m-unit">%</span><span class="dim" aria-hidden="true"><span class="dim-line"></span></span></span></p>
+            <p class="m-lab">model accuracy · 20,000 records, 25 features</p>
+          </div>
+          <div class="measure" role="listitem">
+            <p class="m-was"><span class="was" data-cloud>3–10 min</span> <span class="sr">reduced to</span>
+              <svg class="ico" aria-hidden="true" viewBox="0 0 20 20"><path d={arrow.right} /></svg></p>
+            <p class="m-val"><span class="dimmed"><span data-count="0.3" data-dec="1">0.3</span><span class="m-unit">s</span><span class="dim" aria-hidden="true"><span class="dim-line"></span></span></span></p>
+            <p class="m-lab">time to explain one prediction, after switching to Integrated Gradients</p>
+          </div>
+        </div>
+      </div>
+
+      {featured.image && (
+        <figure class="view">
+          <img src={featured.image} alt={`${featured.name} screenshot`} loading="lazy" decoding="async" />
+          <figcaption class="mono">View 1.2 · {featured.name}</figcaption>
+        </figure>
+      )}
+
+      <figure class="pipeline" aria-label="How VittaBodha turns an application into an explained decision">
+        <ol class="flow">
+          {featured.pipeline.map((s, i) => (
+            <li class={`node ${s.id === "dnn" || s.id === "ig" ? "node-key" : ""}`}>
+              <span class="node-no mono">{String(i + 1).padStart(2, "0")}</span>
+              <span class="node-label">{s.label}</span>
+              <span class="node-note mono">{s.note}</span>
+            </li>
+          ))}
+        </ol>
+        <figcaption class="mono">Detail 1.1 · Decision pipeline. Every score is returned with the features that moved it and a plain-language reason.</figcaption>
+      </figure>
+
+      <div class="pillars">
+        <p class="pillars-title">The ELRS risk score adds up five pillars into one number from 0 to 100</p>
+        <ol class="pillar-list">
+          {featured.pillars.map((p, i) => <li><span class="mono">{i + 1}</span>{p}</li>)}
+        </ol>
+      </div>
+    </section>
+
+    <!-- SHEET 03 · parts list -->
+    <section class="sheet" id="projects" aria-labelledby="projects-title">
+      <div class="sheet-head">
+        <h2 id="projects-title"><span class="det" aria-hidden="true">2</span>Key projects</h2>
+        <p class="sheet-sub">From research prototypes to shipped web apps. Code is on <a href={person.github} target="_blank" rel="noopener">GitHub</a>.</p>
+      </div>
+
+      <div class="parts" role="table" aria-label="Projects">
+        <div class="parts-row parts-headrow mono" role="row">
+          <span role="columnheader">Item</span>
+          <span role="columnheader">Project</span>
+          <span role="columnheader">Stack</span>
+          <span role="columnheader">Status</span>
+        </div>
+        {projects.map((p) => (
+          <div class="parts-row" role="row">
+            <span class="p-no mono" role="cell">{String(p.no).padStart(2, "0")}</span>
+            <span class="p-main" role="cell">
+              <strong>{p.name}</strong>
+              <span>{p.what}</span>
+              {p.image && <img class="p-shot" src={p.image} alt={`${p.name} screenshot`} loading="lazy" decoding="async" />}
+              {p.repo && <a class="p-repo" href={p.repo} target="_blank" rel="noopener">View code <svg class="ico" aria-hidden="true" viewBox="0 0 20 20"><path d={arrow.out} /></svg></a>}
+            </span>
+            <span class="p-stack mono" role="cell">{p.stack}</span>
+            <span class="p-status" role="cell">
+              <span class={`status ${p.status === "Built" ? "" : "status-open"}`} data-cloud={p.status === "Built" ? undefined : ""}>{p.status}</span>
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <div class="others">
+        <h3>Other projects</h3>
+        <ul class="other-list">
+          {otherProjects.map((o) => (
+            <li>
+              <strong>{o.name}</strong>
+              <span>{o.what}</span>
+              {o.status && <span class="status status-open" data-cloud>{o.status}</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- SHEET 04 · revision history -->
+    <section class="sheet" id="experience" aria-labelledby="exp-title">
+      <div class="sheet-head">
+        <h2 id="exp-title"><span class="det" aria-hidden="true">3</span>Experience</h2>
+        <p class="sheet-sub">Two industry internships, plus leadership on campus.</p>
+      </div>
+      <ol class="revs">
+        {experience.map((e) => (
+          <li class="rev">
+            <p class="rev-when mono">{e.when}</p>
+            <div>
+              <h3>{e.role}</h3>
+              <p class="rev-org">{e.org}</p>
+              <p class="rev-detail">{e.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <h3 class="lead-h">Leadership &amp; activities</h3>
+      <ol class="revs">
+        {leadership.map((e) => (
+          <li class="rev">
+            <p class="rev-when mono">{e.when}</p>
+            <div>
+              <h3>{e.role}</h3>
+              <p class="rev-org">{e.org}</p>
+              {e.detail && <p class="rev-detail">{e.detail}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- SHEET 05 · about, notes -->
+    <section class="sheet" id="about" aria-labelledby="about-title">
+      <div class="sheet-head">
+        <h2 id="about-title"><span class="det" aria-hidden="true">4</span>About</h2>
+      </div>
+
+      <div class="about">
+        <figure class="photo">
+          <img src="/img/parth-fort.jpg" width="1400" height="935" alt="Parth standing beside an old stone fort wall" loading="lazy" decoding="async" />
+          <figcaption class="mono">View B · Away from the keyboard</figcaption>
+        </figure>
+        <div class="about-copy">
+          <p class="body-lg">I'm from Kolhapur, Maharashtra, in my final year of Computer Science Engineering at Government College of Engineering, Kolhapur.</p>
+          <p>What draws me to machine learning is the moment a model has to justify itself. A prediction nobody can question is hard to trust, so I build systems that show their reasoning: attribution for the analyst, plain language for everyone else.</p>
+          <p>Outside coursework I served as secretary of the AlgoBot Club until August 2026, was a technical member of CSESA, and co-led a hands-on machine learning workshop for juniors with a classmate, because explaining an idea is the surest test of understanding it. I'm looking for ML / AI, software and data roles where I can keep building that way.</p>
+        </div>
+      </div>
+
+      <div class="notes">
+        <div class="note-block">
+          <h3>Skills</h3>
+          <dl class="skill-list">
+            {skills.map((s) => (<div><dt>{s.group}</dt><dd>{s.items}</dd></div>))}
+          </dl>
+        </div>
+        <div class="note-block">
+          <h3>Education</h3>
+          <ul class="edu">
+            {education.map((e) => (
+              <li>
+                <p class="edu-what">{e.what}</p>
+                <p class="edu-where">{e.where}</p>
+                <p class="edu-meta mono">{e.when} · {e.score}</p>
+              </li>
+            ))}
+          </ul>
+          <h3 class="cert-h">Certifications</h3>
+          <ul class="certs">
+            {certifications.map((c) => <li>{c}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHEET 06 · contact -->
+    <section class="sheet contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="display contact-title">Let's build something that can explain itself.</h2>
+      <a class="contact-mail" href={mail}>{person.email}</a>
+      <ul class="contact-links">
+        <li><a href={person.linkedin} target="_blank" rel="noopener">LinkedIn <svg class="ico" aria-hidden="true" viewBox="0 0 20 20"><path d={arrow.out} /></svg></a></li>
+        <li><a href={person.github} target="_blank" rel="noopener">GitHub <svg class="ico" aria-hidden="true" viewBox="0 0 20 20"><path d={arrow.out} /></svg></a></li>
+        <li><a href={person.resume} download>Résumé (PDF) <svg class="ico" aria-hidden="true" viewBox="0 0 20 20"><path d={arrow.down} /></svg></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot mono">
+    <span>© 2026 Parth Shirke</span>
+    <span>Drawn in Kolhapur · Built with Astro</span>
+  </footer>
+
+  <script src="../scripts/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T16:11:50.944967+00:00",
+  "title": "Design System: Parth Shirke · Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "vellum": {
+        "role": "neutral",
+        "displayName": "Vellum",
+        "canonical": "#edefea",
+        "tonalRamp": [
+          "#272923",
+          "#44493c",
+          "#616954",
+          "#7e8b6a",
+          "#9ba58d",
+          "#b9bfb0",
+          "#d7d9d3",
+          "#f2f3f1"
+        ]
+      },
+      "vellum-shade": {
+        "role": "neutral",
+        "displayName": "Vellum Shade",
+        "canonical": "#e4e7e1",
+        "tonalRamp": [
+          "#262924",
+          "#42483d",
+          "#5e6756",
+          "#7a886d",
+          "#99a38f",
+          "#b8bdb2",
+          "#d6d9d4",
+          "#f2f3f2"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f6f7f3",
+        "tonalRamp": [
+          "#282b22",
+          "#474c39",
+          "#666e4e",
+          "#869263",
+          "#a2ab87",
+          "#bdc2ad",
+          "#d9dbd1",
+          "#f3f3f1"
+        ]
+      },
+      "graphite": {
+        "role": "primary",
+        "displayName": "Graphite Ink",
+        "canonical": "#16191d",
+        "tonalRamp": [
+          "#232629",
+          "#3c4149",
+          "#535d69",
+          "#6a788b",
+          "#8d97a5",
+          "#b0b7bf",
+          "#d3d6da",
+          "#f1f2f3"
+        ]
+      },
+      "graphite-2": {
+        "role": "neutral",
+        "displayName": "Graphite 2",
+        "canonical": "#454b53",
+        "tonalRamp": [
+          "#242628",
+          "#3e4247",
+          "#575d66",
+          "#6f7985",
+          "#9198a1",
+          "#b3b7bc",
+          "#d4d6d8",
+          "#f2f2f3"
+        ]
+      },
+      "graphite-3": {
+        "role": "neutral",
+        "displayName": "Graphite 3",
+        "canonical": "#5c626a",
+        "tonalRamp": [
+          "#252628",
+          "#3f4245",
+          "#595e63",
+          "#737982",
+          "#93989f",
+          "#b4b7bb",
+          "#d5d6d8",
+          "#f2f2f3"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(22, 25, 29, 0.16)",
+        "tonalRamp": [
+          "#232629",
+          "#3c4149",
+          "#535d69",
+          "#6a788b",
+          "#8d97a5",
+          "#b0b7bf",
+          "#d3d6da",
+          "#f1f2f3"
+        ]
+      },
+      "grid-minor": {
+        "role": "neutral",
+        "displayName": "Grid Minor",
+        "canonical": "rgba(56, 112, 166, 0.075)",
+        "tonalRamp": [
+          "#1b2631",
+          "#2b435a",
+          "#375f86",
+          "#3f7bb6",
+          "#6d9ac5",
+          "#9eb8d2",
+          "#cad6e2",
+          "#eff2f5"
+        ]
+      },
+      "grid-major": {
+        "role": "neutral",
+        "displayName": "Grid Major",
+        "canonical": "rgba(56, 112, 166, 0.13)",
+        "tonalRamp": [
+          "#1b2631",
+          "#2b435a",
+          "#375f86",
+          "#3f7bb6",
+          "#6d9ac5",
+          "#9eb8d2",
+          "#cad6e2",
+          "#eff2f5"
+        ]
+      },
+      "revision-orange": {
+        "role": "tertiary",
+        "displayName": "Revision Orange",
+        "canonical": "#e2541c",
+        "tonalRamp": [
+          "#381f15",
+          "#67321e",
+          "#9c4320",
+          "#d8521d",
+          "#df7b53",
+          "#e1a68f",
+          "#e9cec3",
+          "#f7f0ee"
+        ]
+      },
+      "revision-text": {
+        "role": "tertiary",
+        "displayName": "Revision Text",
+        "canonical": "#b63f0f",
+        "tonalRamp": [
+          "#391e13",
+          "#6a311a",
+          "#a2421b",
+          "#e04f15",
+          "#e5794d",
+          "#e4a58b",
+          "#ebcdc2",
+          "#f7f0ed"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero name and the closing contact line."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Sheet titles, led by a circled detail number."
+      },
+      "metric": {
+        "displayName": "Metric",
+        "purpose": "Dimensioned values on dimension lines."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Experience roles; project names at 1.1rem."
+      },
+      "body-lg": {
+        "displayName": "Body Large",
+        "purpose": "Opening paragraph of a sheet."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text at 36–46rem measures."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Mono captions, stacks, dates and numbers."
+      },
+      "label-caps": {
+        "displayName": "Label Caps",
+        "purpose": "Title-block field names and the parts-list header row only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "bubble-ring",
+        "value": "0 0 0 10px var(--vellum), 0 0 0 11px var(--ink)",
+        "purpose": "Drafted double ring around the detail bubble (6/7px at 860px, 4/5px at 560px). Spread only, never blur."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The only easing in the system."
+      },
+      {
+        "name": "state",
+        "value": "0.2s",
+        "purpose": "Colour and fill changes on hover."
+      },
+      {
+        "name": "underline",
+        "value": "0.35s",
+        "purpose": "Nav underline scale-in."
+      },
+      {
+        "name": "draw-line",
+        "value": "0.9s",
+        "purpose": "Dimension and leader lines drawing in, once."
+      },
+      {
+        "name": "draw-node",
+        "value": "0.7s, 80ms stagger",
+        "purpose": "Pipeline nodes wiping in left to right."
+      },
+      {
+        "name": "draw-cloud",
+        "value": "1.1s",
+        "purpose": "Revision clouds stroking in."
+      },
+      {
+        "name": "count-up",
+        "value": "1100ms, ease-out quart",
+        "purpose": "Metric values counting up with width locked."
+      },
+      {
+        "name": "bubble-spring",
+        "value": "stiffness 260, damping 22, rubber band past 140px",
+        "purpose": "Detail bubble returning home after a drag."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "lg",
+        "value": "1080px"
+      },
+      {
+        "name": "md",
+        "value": "860px"
+      },
+      {
+        "name": "sm",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Inked square button for the single primary action (Email).",
+      "html": "<a class=\"ds-btn ds-btn-ink\" href=\"#\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M2.5 5.5h15v9h-15z M2.5 5.5l7.5 5.5 7.5-5.5\"/></svg>Email me</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:.55rem;min-height:2.9rem;padding:.65rem 1.15rem;border:1.5px solid var(--ink,#16191d);font-family:Archivo,system-ui,sans-serif;font-weight:600;font-size:.98rem;text-decoration:none;color:var(--ink,#16191d);background:transparent;transition:background-color .2s cubic-bezier(.16,1,.3,1),color .2s cubic-bezier(.16,1,.3,1),transform .12s cubic-bezier(.16,1,.3,1)}.ds-btn svg{width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}.ds-btn-ink{background:var(--ink,#16191d);color:var(--vellum,#edefea)}.ds-btn-ink:hover{background:#2a2f36}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid var(--ink,#16191d);outline-offset:3px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Square outlined button for secondary actions (LinkedIn, GitHub); fills graphite on hover.",
+      "html": "<a class=\"ds-btn-o\" href=\"#\">LinkedIn</a>",
+      "css": ".ds-btn-o{display:inline-flex;align-items:center;min-height:2.9rem;padding:.65rem 1.15rem;border:1.5px solid var(--ink,#16191d);font-family:Archivo,system-ui,sans-serif;font-weight:600;font-size:.98rem;text-decoration:none;color:var(--ink,#16191d);transition:background-color .2s cubic-bezier(.16,1,.3,1),color .2s cubic-bezier(.16,1,.3,1)}.ds-btn-o:hover{background:var(--ink,#16191d);color:var(--vellum,#edefea)}.ds-btn-o:active{transform:translateY(1px)}.ds-btn-o:focus-visible{outline:2px solid var(--ink,#16191d);outline-offset:3px}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Underlined borderless action for downloads.",
+      "html": "<a class=\"ds-btn-q\" href=\"#\">Download résumé</a>",
+      "css": ".ds-btn-q{display:inline-flex;align-items:center;min-height:2.9rem;padding:.65rem .6rem;font-family:Archivo,system-ui,sans-serif;font-weight:600;font-size:.98rem;color:var(--ink,#16191d);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}.ds-btn-q:hover{text-decoration-thickness:2px}.ds-btn-q:focus-visible{outline:2px solid var(--ink,#16191d);outline-offset:3px}"
+    },
+    {
+      "name": "Section Nav",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Top-bar sheet links; the current sheet gets a 1.5px underline that scales in from the left.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"true\">Work</a><a href=\"#\">Projects</a><a href=\"#\">Experience</a><a href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav{display:flex;gap:.25rem;font-family:Archivo,system-ui,sans-serif}.ds-nav a{position:relative;display:block;padding:.45rem .7rem;font-size:.9375rem;text-decoration:none;color:var(--ink-2,#454b53);border-radius:3px;transition:color .2s cubic-bezier(.16,1,.3,1)}.ds-nav a::after{content:\"\";position:absolute;left:.7rem;right:.7rem;bottom:.25rem;height:1.5px;background:var(--ink,#16191d);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-nav a:hover,.ds-nav a[aria-current=true]{color:var(--ink,#16191d)}.ds-nav a[aria-current=true]::after{transform:scaleX(1)}.ds-nav a:focus-visible{outline:2px solid var(--ink,#16191d);outline-offset:3px}"
+    },
+    {
+      "name": "Status Mark",
+      "kind": "chip",
+      "refersTo": "status-open",
+      "description": "Built is a filled graphite dot; open work gets an orange ring, Revision Text and a revision cloud.",
+      "html": "<span class=\"ds-status\">Built</span> <span class=\"ds-status ds-open\">In progress</span>",
+      "css": ".ds-status{display:inline-flex;align-items:center;gap:.4rem;padding:.15rem .3rem;font-family:Archivo,system-ui,sans-serif;font-size:.8rem;font-weight:600;color:var(--ink,#16191d)}.ds-status::before{content:\"\";width:.5rem;height:.5rem;border-radius:50%;background:var(--ink,#16191d)}.ds-open{color:var(--rev-text,#b63f0f);outline:1.3px dashed var(--rev,#e2541c);outline-offset:3px;border-radius:6px}.ds-open::before{background:transparent;border:1.5px solid var(--rev,#e2541c)}"
+    },
+    {
+      "name": "Title Block",
+      "kind": "custom",
+      "refersTo": "title-block-cell",
+      "description": "ISO-style mono field grid: Paper cells, 1px graphite gaps, uppercase field names.",
+      "html": "<dl class=\"ds-tb\"><div><dt>Drawn by</dt><dd>P. Shirke</dd></div><div><dt>Sheet</dt><dd>01 of 06</dd></div><div><dt>Rev</dt><dd>2026-12</dd></div><div class=\"ds-tb-wide\"><dt>Status</dt><dd><span class=\"ds-pulse\"></span>Open to roles</dd></div></dl>",
+      "css": ".ds-tb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:0;width:min(100%,34rem);background:var(--ink,#16191d);border:1.5px solid var(--ink,#16191d);font-family: 'Martian Mono', ui-monospace, monospace;}.ds-tb>div{padding:.6rem .85rem;background:var(--paper,#f6f7f3)}.ds-tb-wide{grid-column:1/-1}.ds-tb dt{font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3,#5c626a)}.ds-tb dd{margin:.15rem 0 0;font-size:.8rem;color:var(--ink,#16191d);display:flex;align-items:center;gap:.5rem}.ds-pulse{width:.55rem;height:.55rem;border-radius:50%;background:var(--rev,#e2541c)}"
+    },
+    {
+      "name": "Dimensioned Metric",
+      "kind": "custom",
+      "refersTo": "metric",
+      "description": "A real metric set on a dimension line with arrowheads and extension lines.",
+      "html": "<p class=\"ds-mval\"><span class=\"ds-dimmed\">98.15<span class=\"ds-unit\">%</span><span class=\"ds-dim\"><span class=\"ds-dline\"></span></span></span></p><p class=\"ds-mlab\">model accuracy</p>",
+      "css": ".ds-mval{margin:0;font-family:Archivo,system-ui,sans-serif;font-size:4rem;line-height:1;font-weight:700;font-stretch:115%;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink,#16191d)}.ds-unit{font-size:.5em;font-weight:600;letter-spacing:0}.ds-dimmed{position:relative;display:inline-flex;align-items:baseline;padding-bottom:20px}.ds-dim{position:absolute;left:0;right:0;bottom:0;height:14px}.ds-dim::before,.ds-dim::after{content:\"\";position:absolute;bottom:0;width:1px;height:30px;background:var(--ink,#16191d)}.ds-dim::before{left:0}.ds-dim::after{right:0}.ds-dline{position:absolute;left:0;right:0;top:50%;height:1.5px;background:var(--ink,#16191d)}.ds-dline::before,.ds-dline::after{content:\"\";position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;background:var(--ink,#16191d);clip-path:polygon(0 50%,100% 0,100% 100%)}.ds-dline::before{left:1px}.ds-dline::after{right:1px;transform:scaleX(-1)}.ds-mlab{margin:.6rem 0 0;font-family:Archivo,system-ui,sans-serif;font-size:.95rem;color:var(--ink-2,#454b53)}"
+    },
+    {
+      "name": "Sheet Heading",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "Wide headline led by a circled detail number.",
+      "html": "<h2 class=\"ds-h2\"><span class=\"ds-det\">2</span>More projects</h2>",
+      "css": ".ds-h2{display:flex;align-items:center;gap:1rem;margin:0;font-family:Archivo,system-ui,sans-serif;font-size:3rem;line-height:1.02;letter-spacing:-.025em;font-weight:700;font-stretch:118%;color:var(--ink,#16191d)}.ds-det{flex:none;width:2.75rem;height:2.75rem;border:2px solid var(--ink,#16191d);border-radius:50%;display:grid;place-items:center;font-family: 'Martian Mono', ui-monospace, monospace;font-size:1rem;font-weight:500;letter-spacing:0;line-height:1}"
+    },
+    {
+      "name": "Parts List Row",
+      "kind": "card",
+      "refersTo": "parts-head",
+      "description": "Framed table: inked caps header, graphite row rules, hairline cell dividers, Paper hover.",
+      "html": "<div class=\"ds-parts\"><div class=\"ds-row ds-head\"><span>Item</span><span>Project</span><span>Status</span></div><div class=\"ds-row\"><span class=\"ds-no\">03</span><span><strong>AI Mentorship System</strong></span><span>Built</span></div></div>",
+      "css": ".ds-parts{border:1.5px solid var(--ink,#16191d);background:var(--paper,#f6f7f3);font-family:Archivo,system-ui,sans-serif;color:var(--ink,#16191d)}.ds-row{display:grid;grid-template-columns:4.5rem minmax(0,1fr) 8.5rem;border-top:1px solid var(--ink,#16191d);transition:background-color .2s cubic-bezier(.16,1,.3,1)}.ds-row>*{padding:1.15rem 1rem}.ds-row>*+*{border-left:1px solid rgba(22,25,29,.16)}.ds-head{border-top:0;background:var(--ink,#16191d);color:var(--vellum,#edefea);font-family: 'Martian Mono', ui-monospace, monospace;}.ds-head>*{padding-block:.55rem;font-size:.64rem;text-transform:uppercase;letter-spacing:.08em}.ds-row:not(.ds-head):hover{background:#fff}.ds-no{font-family: 'Martian Mono', ui-monospace, monospace;font-size:.8rem;color:var(--ink-3,#5c626a)}.ds-row strong{font-weight:650;font-stretch:108%;font-size:1.1rem}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Drawing Set",
+    "overview": "The site is a professional engineering drawing set laid on cool vellum. The page is a stack of numbered sheets; the hero is sheet 01 with a full drafting frame, zone letters and numbers in its margin strip, and an ISO-style title block in the corner. Projects are dimensioned like parts: real metrics sit on dimension lines with arrowheads and extension lines, and everything still changing is ringed by an orange revision cloud.\n\nEverything is drawn in one graphite ink at hairline and 1.5px weights over a faint non-photo-blue grid. Depth is drafted, not lit: borders, doubled frames and inked fills (title-block header rows, key pipeline nodes) stand in for shadows. Type is Archivo, stretched wide for display and normal for reading, with Martian Mono for every callout, number, caption and title-block field.\n\nMotion behaves like a pen: lines draw in once with a long ease-out, numbers count up along their dimension line, and the headshot bubble can be dragged and springs home. Reduced motion and automated browsers get the finished drawing, static.",
+    "keyCharacteristics": [
+      "Vellum ground with a 24px / 120px blue drafting grid on the body",
+      "One graphite ink for type, rules and fills; square corners everywhere except circles",
+      "Circled detail bubbles number sections, the monogram and the headshot",
+      "Dimension lines with arrowheads carry the headline metrics",
+      "Revision orange appears only as revision clouds and open/in-progress status",
+      "Martian Mono for all annotation; Archivo wide for display"
+    ],
+    "rules": [
+      {
+        "name": "The Revision Rule",
+        "body": "Orange marks change, nothing else: a revision cloud around a superseded value or an unfinished project, and the status dot of something open. Finished things are graphite. Never use orange for links, buttons, headings or decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Ink Rule",
+        "body": "Every line, fill and type colour is graphite at one of three strengths. Emphasis comes from weight, width and inked fills, not from a second hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Annotation Rule",
+        "body": "If it is a number, a code, a caption, a date or a field in a block, it is Martian Mono. Prose and titles never are.",
+        "section": "typography"
+      },
+      {
+        "name": "The Width Rule",
+        "body": "Larger means wider: display wdth 125, headlines 118, metrics 115, titles 106–112, body 100.",
+        "section": "typography"
+      },
+      {
+        "name": "The Drawn Depth Rule",
+        "body": "Separate layers with a line or an inked fill, never with a blurred shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep every line, fill and text in graphite; reserve Revision Orange (#e2541c) for revision clouds and open-status dots, and use Revision Text (#b63f0f) when the orange must be a word.",
+      "**Do** put every number, date, caption, stack line and block field in Martian Mono with tabular figures.",
+      "**Do** number sections with a circled detail bubble and caption figures as views or details (\"Detail 1.1 · ...\").",
+      "**Do** dimension real metrics with arrowhead dimension lines rather than stat cards.",
+      "**Do** draw motion in once with the single ease-out curve, and show the finished drawing under reduced motion.",
+      "**Do** frame images in a 1.5px border with a Paper matte and a mono view caption."
+    ],
+    "donts": [
+      "**Don't** add blurred drop shadows or rounded rectangles; depth is lines and fills, rounding is only full circles.",
+      "**Don't** use orange for links, buttons, headings, hover states or anything finished.",
+      "**Don't** set Revision Orange as text on vellum or paper; it fails contrast.",
+      "**Don't** use the blue grid colours for anything but the background grid.",
+      "**Don't** apply hover fills on touch devices; hover is gated to fine pointers."
+    ]
+  }
+}
